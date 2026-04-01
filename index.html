@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Lerchei Stammtisch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+        }
+        section {
+            padding: 20px;
+        }
+        .counter-box {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #2e7d32;
+            color: white;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        .highscore {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Lerchei Stammtisch 🍻</h1>
+    <p>Gemütlich. Gesellig. Legendär.</p>
+</header>
+
+<section>
+    <h2>Stammtisch Counter</h2>
+
+    <div class="counter-box">
+        <h3>🍺 Bier</h3>
+        <p id="bierCount">0</p>
+        <button onclick="bierPlus()">+1 Bier</button>
+        <p class="highscore">🏆 Highscore: <span id="bierHigh">0</span></p>
+    </div>
+
+    <div class="counter-box">
+        <h3>🥤 Goaßmaß</h3>
+        <p id="goasCount">0</p>
+        <button onclick="goasPlus()">+1 Goaßmaß</button>
+        <p class="highscore">🏆 Highscore: <span id="goasHigh">0</span></p>
+    </div>
+
+    <button onclick="resetAll()">🔄 Reset</button>
+</section>
+
+<!-- Sound -->
+<audio id="ploppSound">
+    <source src="https://www.soundjay.com/misc/sounds/bottle-pop-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let bier = localStorage.getItem("bier") ? parseInt(localStorage.getItem("bier")) : 0;
+    let goas = localStorage.getItem("goas") ? parseInt(localStorage.getItem("goas")) : 0;
+
+    let bierHigh = localStorage.getItem("bierHigh") ? parseInt(localStorage.getItem("bierHigh")) : 0;
+    let goasHigh = localStorage.getItem("goasHigh") ? parseInt(localStorage.getItem("goasHigh")) : 0;
+
+    const sound = document.getElementById("ploppSound");
+
+    function updateDisplay() {
+        document.getElementById("bierCount").innerText = bier;
+        document.getElementById("goasCount").innerText = goas;
+        document.getElementById("bierHigh").innerText = bierHigh;
+        document.getElementById("goasHigh").innerText = goasHigh;
+    }
+
+    function saveData() {
+        localStorage.setItem("bier", bier);
+        localStorage.setItem("goas", goas);
+        localStorage.setItem("bierHigh", bierHigh);
+        localStorage.setItem("goasHigh", goasHigh);
+    }
+
+    function playSound() {
+        sound.currentTime = 0;
+        sound.play();
+    }
+
+    function bierPlus() {
+        bier++;
+        if (bier > bierHigh) bierHigh = bier;
+        playSound();
+        saveData();
+        updateDisplay();
+    }
+
+    function goasPlus() {
+        goas++;
+        if (goas > goasHigh) goasHigh = goas;
+        playSound();
+        saveData();
+        updateDisplay();
+    }
+
+    function resetAll() {
+        if (confirm("Wirklich alles zurücksetzen? 😄")) {
+            bier = 0;
+            goas = 0;
+            saveData();
+            updateDisplay();
+        }
+    }
+
+    updateDisplay();
+</script>
+
+</body>
+</html>
